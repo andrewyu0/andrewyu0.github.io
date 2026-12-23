@@ -36,6 +36,15 @@ Chrome desktop at 1440 × 900 and touch emulation at 390 × 844. The source and 
 
 Across 28 paired first-view screenshots, the mean absolute RGB channel difference averaged 4.48 on a 0–255 scale. Gallery image widths and heights differed by less than one CSS pixel. The largest measured position difference was 2.8 CSS pixels. Caption boxes matched in height to within one CSS pixel. The comparison uses the logical cover viewport for landings, where the source crops a larger image and the replacement uses object-fit.
 
+## GitHub Pages verification
+
+GitHub reported the portfolio build for `5b275ca` complete at 19:46:43 UTC on 2026-12-23. The original homepage links remained in place during these live checks.
+
+- All 14 published pages passed at both viewport sizes. All 84 files matched the source checksums, and all 168 artwork link visits selected and displayed the correct image.
+- All 14 menu destinations opened on each viewport. The cover and logo links, automatic advance, swipe, keyboard and lightbox tests passed. The portfolio made zero external requests during the tests.
+- The 14 HTML pages, CSS, JavaScript, inventory, favicon, three fonts and one artwork entry per gallery matched the local files byte for byte. The gallery and section paths also resolved without a trailing slash.
+- Across the 28 live screenshot pairs, mean absolute channel difference averaged 4.32 out of 255. Maximum measured gallery image displacement was 2.8 CSS pixels.
+
 ## Fidelity and maintenance
 
 - The 84 unique WebP files are the public image responses without recompression. The source published 23 landscape images at 2500 × 1875 while listing 3264 × 2448 in the page metadata. Both sizes are recorded. Empty alt attributes and missing titles and descriptions were retained.
