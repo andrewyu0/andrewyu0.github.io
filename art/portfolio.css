@@ -1,0 +1,306 @@
+@font-face {
+  font-family: Jost;
+  src: url(fonts/Jost.woff) format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Albert Sans";
+  src: url(fonts/AlbertSans.woff) format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Albert Sans";
+  src: url(fonts/AlbertSans-Italic.woff) format("woff");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --paper: #ebf4f4;
+  --ink: #111;
+  --edge: 50px;
+  --row-height: min(500px, calc(100dvh - 330px));
+  --display: "Futura PT", Jost, Futura, sans-serif;
+}
+body {
+  margin: 0;
+  font: 14px/22.4px "Proxima Nova", "Albert Sans", sans-serif;
+  letter-spacing: .47px;
+  color: #333;
+  background: var(--paper);
+}
+a { color: inherit; text-decoration: none; }
+button { background: none; border: none; padding: 0; color: inherit; cursor: pointer; }
+img { display: block; }
+[data-tone="dark"] { --foreground: white; --background: var(--ink); }
+[data-tone="light"] { --foreground: var(--ink); --background: white; }
+
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--edge);
+  position: relative;
+  z-index: 3;
+  color: var(--foreground);
+  transition: color .3s;
+  pointer-events: none;
+}
+header a, header nav, header button { pointer-events: auto; }
+.brand { text-transform: uppercase; }
+h1 {
+  margin: 0;
+  font: 730 27px/29px var(--display);
+  letter-spacing: 1px;
+}
+.tagline {
+  margin-top: 8px;
+  font: 600 12px/27.6px "Proxima Nova", "Albert Sans", sans-serif;
+  letter-spacing: 7.5px;
+}
+.menu { display: none; }
+nav {
+  display: flex;
+  gap: 28px;
+  font: 600 26px/42px var(--display);
+  letter-spacing: 1px;
+  margin-top: -10px;
+}
+.folder { position: relative; }
+.folder > a::before { content: "+"; margin-right: .25em; display: inline-block; }
+.submenu {
+  position: absolute;
+  display: none;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 100%;
+  padding-top: 18px;
+  width: 190px;
+  font-size: 22.3px;
+  line-height: 35.7px;
+  color: var(--background);
+}
+.folder:last-child .submenu { left: auto; right: 0; transform: none; }
+.submenu::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 10px);
+  top: 8px;
+  border: solid transparent;
+  border-width: 0 10px 10px;
+  border-bottom-color: var(--foreground);
+}
+.folder:last-child .submenu::before { left: auto; right: 35px; }
+.submenu a { display: block; padding: 5px 20px; background: var(--foreground); }
+.submenu a:first-child { padding-top: 20px; }
+.submenu a:last-child { padding-bottom: 20px; }
+.folder:hover .submenu, .folder:focus-within .submenu { display: block; }
+.submenu a:hover, .submenu a:focus-visible, .submenu a[aria-current],
+.current > a, .gallery .folder > a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+}
+
+/* Full-window section covers */
+.landing { overflow: hidden; }
+.cover {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .65s;
+  pointer-events: none;
+  touch-action: pan-y pinch-zoom;
+}
+.cover.active, .landing:not(.ready) .cover:first-child { opacity: 1; pointer-events: auto; }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+  opacity: 0;
+  transition: opacity .5s;
+}
+@media (hover: hover) {
+  .landing:has(nav:hover) .cover[data-tone="dark"]::before { opacity: .2; }
+  .landing:has(nav:hover) .cover[data-tone="light"]::before { opacity: .3; }
+}
+.label {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--edge);
+  padding: 12px 20px;
+  font: 400 24px/30px var(--display);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  background: var(--foreground);
+  color: var(--background);
+}
+.label span { opacity: .5; }
+
+/* The strip is centered vertically. Each caption scrolls independently. */
+figure { margin: 0; position: relative; }
+.picture { display: block; }
+.picture img { width: 100%; height: auto; }
+.title {
+  margin: 15px 0;
+  color: #0a0000;
+  font: 900 16px/25.2px var(--display);
+  letter-spacing: .61px;
+  text-transform: uppercase;
+}
+.description em { line-height: 23.4px; }
+.description p { margin: 0 0 22.4px; }
+.expand {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font: 200 25px/37.5px "Helvetica Neue", sans-serif;
+  width: 36px;
+  color: var(--foreground);
+  opacity: 0;
+}
+figure:hover .expand { opacity: .65; }
+figure .expand:is(:hover,:focus-visible) { opacity: 1; }
+.arrow, .close {
+  position: fixed;
+  z-index: 2;
+  width: 50px;
+  height: 50px;
+  top: calc(50% - 25px);
+  color: var(--background);
+  background: var(--foreground);
+  transition: opacity .2s;
+}
+.arrow { opacity: 0; }
+.arrow.visible, .arrow:is(:hover,:focus-visible) { opacity: 1; }
+.previous { left: 50px; }
+.next, .close { right: 50px; }
+.arrow::after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+  margin: 0 auto;
+  position: relative;
+  left: -3px;
+}
+.previous::after { transform: rotate(-135deg); left: 3px; }
+.close { top: 50px; font: 200 24px Arial, sans-serif; }
+dialog {
+  border: none;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: rgba(255,255,255,.8);
+}
+dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; }
+dialog::backdrop { background: transparent; }
+dialog img { max-width: calc(100% - 100px); max-height: calc(100dvh - 100px); }
+body:has(dialog[open]) :is(main,header) { visibility: hidden; }
+
+@media (max-height: 800px) {
+  :root { --edge: 20px; --row-height: clamp(100px, 100dvh - 160px, 500px); }
+  .tagline { display: none; }
+  .label { left: 0; bottom: 0; }
+}
+@media (min-width: 769px) {
+  .gallery.ready { overflow: clip; }
+  .gallery.ready main {
+    /* Keep even the widest comic fully visible on smaller laptops. */
+    --height: min(var(--row-height), (100vw - 2 * var(--edge)) / var(--widest));
+    display: flex;
+    width: max-content;
+    gap: 15px;
+    position: absolute;
+    top: calc((100dvh - var(--height)) / 2);
+    left: var(--edge);
+    height: var(--height);
+    touch-action: pan-y pinch-zoom;
+  }
+  .gallery.ready figure { flex: none; opacity: 0; transition: opacity .3s; }
+  .gallery.ready figure.active, .gallery.ready figure.active ~ figure,
+  .gallery.ready .fits figure { opacity: 1; }
+  .gallery.ready .picture img { width: auto; height: var(--height); }
+  .gallery.ready .picture:focus-visible { outline-offset: -3px; }
+  .gallery.ready figcaption {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc((100dvh - var(--height)) / 2);
+    padding-right: 15px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .description { max-width: 80%; }
+}
+@media (min-width: 769px) and (max-width: 965px) {
+  nav { gap: 16px; font-size: 22px; }
+  .tagline { letter-spacing: 6px; }
+}
+@media (max-width: 768px) {
+  :root { --edge: 20px; }
+  h1 { font-size: min(27px, 8.35vw); }
+  .tagline { letter-spacing: min(7.5px, 1.95vw); }
+  .label { left: 0; bottom: 0; right: 0; font-size: 21px; line-height: 26.4px; }
+  .menu {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    top: 12px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    z-index: 5;
+  }
+  .menu::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -5px, 0 5px;
+  }
+  .menu[aria-expanded=true] { color: var(--ink); }
+  body:has(.menu[aria-expanded=true]) { overflow: hidden; }
+  nav {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    padding: 15px;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 600 17px/44px var(--display);
+    display: none;
+  }
+  .menu[aria-expanded=true] + nav { display: block; }
+  .folder > a::before { font-weight: 350; margin-right: .5em; }
+  .folder a { display: block; }
+  nav .folder a:is([aria-current], :hover, :focus-visible), nav .folder.current > a { text-decoration: none; }
+  .submenu {
+    display: block;
+    position: static;
+    width: auto;
+    font: inherit;
+    color: inherit;
+    transform: none;
+    padding: 0 0 20px 40px;
+  }
+  .submenu::before { display: none; }
+  .folder .submenu a { padding: 0; background: transparent; }
+  .arrow, .expand { display: none; }
+  figure { margin-bottom: 20px; }
+  figcaption { padding: 20px; }
+  .gallery main { padding-bottom: 20px; }
+  .picture { cursor: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
