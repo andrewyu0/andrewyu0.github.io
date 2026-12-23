@@ -4,65 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Andrew Yu</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
-
-    body {
-      margin: 0;
-      padding: 24px;
-      font-family: 'Roboto Mono', monospace;
-      font-size: 14px;
-      line-height: 1.4;
-      color: #333;
-      background: #fff;
-      max-width: 980px;
-    }
-
-    a { color: #00e; }
-    h1 { margin-top: 0; }
-
-    .viz {
-      width: 100%;
-      height: 130px;
-      margin: 20px 0 24px;
-      display: block;
-      border: 0;
-      pointer-events: none;
-      contain: layout paint;
-    }
-
-    .viz-label {
-      color: #777;
-      font-size: 12px;
-      margin: 22px 0 6px;
-    }
-
-    hr {
-      border: 0;
-      border-top: 1px solid #bbb;
-      margin: 30px 0 18px;
-    }
-
-    @media (max-width: 700px) {
-      body {
-        padding: 18px;
-      }
-
-      .viz {
-        height: 92px;
-        margin: 14px 0 18px;
-      }
-
-      .viz-label {
-        margin: 18px 0 4px;
-      }
-    }
-  </style>
 </head>
 
 <body>
-  <canvas id="gradient3d" class="viz"></canvas>
-
   <header>
     <h1>Andrew Yu</h1>
   </header>
@@ -86,18 +30,12 @@
     <li>Misc: lifelong classically trained <a href="https://soundcloud.com/andrewchando">musician</a> and <a href="/art/">artist</a>.</li>
   </ul>
 
-  <div class="viz-label">optimization / search</div>
-  <canvas id="contour" class="viz"></canvas>
-
-  <p>## CODE</p>
+  <p>CODE</p>
   <ul>
     <li>Check out my <a href="https://github.com/andrewyu0">github</a> here</li>
   </ul>
 
-  <div class="viz-label">agent loop / trace</div>
-  <canvas id="tracegraph" class="viz"></canvas>
-
-  <p>## SPEAKING - some of my talks and podcasts</p>
+  <p>SPEAKING - some of my talks and podcasts</p>
   <ul>
     <li><a href="https://www.youtube.com/watch?v=nJNQex8ru6o&ab_channel=ProductSchool">Building AI Products to Power Growth</a></li>
     <li><a href="https://www.youtube.com/watch?v=63zziyth-G4&ab_channel=ProductSchool">Inspire Action With Great Product Strategy</a></li>
@@ -108,10 +46,7 @@
     <li><a href="https://info.amplitude.com/product_led_in_practice_feb17_video">Amplitude Webinars: Product-Led in Practice</a></li>
   </ul>
 
-  <div class="viz-label">fork / evaluate / promote</div>
-  <canvas id="forktree" class="viz"></canvas>
-
-  <p>## WRITING - some of my writings</p>
+  <p>WRITING - some of my writings</p>
   <ul>
     <li><a href="/blog/">Blog</a></li>
     <li><a href="https://www.linkedin.com/newsletters/actionable-ideas-6608103624440721408/">Actionable Ideas</a></li>
@@ -124,15 +59,12 @@
     <li><a href="https://www.linkedin.com/pulse/networked-thinking-build-your-tree-knowledge-andrew-c-yu?trk=news-guest">Networked Thinking: Build Your Tree of Knowledge</a></li>
   </ul>
 
-  <div class="viz-label">entropy / structure</div>
-  <canvas id="entropy" class="viz"></canvas>
-
-  <p>## ART</p>
+  <p>ART</p>
   <ul>
     <li>Separate art portfolio at <a href="/art/">andrewyu.co/art</a></li>
   </ul>
 
-  <p>## IN PROGRESS</p>
+  <p>IN PROGRESS</p>
   <ul>
     <li><a href="/01-agent-eval/">Agent Eval</a></li>
     <li><a href="/02-eval-slice-diff/">Eval Slice Diff</a></li>
@@ -159,301 +91,6 @@
   <!-- ethos inspo by karpathy.ai + motherfuckingwebsite.com -->
   <p>Andrew Yu 2040</p>
 
-<script>
-const activeCanvases = new WeakMap();
-
-const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    activeCanvases.set(entry.target, entry.isIntersecting);
-  }
-}, { rootMargin: "120px" });
-
-function setupCanvas(id) {
-  const canvas = document.getElementById(id);
-  if (!canvas) return null;
-
-  observer.observe(canvas);
-  activeCanvases.set(canvas, false);
-
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  const rect = canvas.getBoundingClientRect();
-
-  canvas.width = Math.floor(rect.width * dpr);
-  canvas.height = Math.floor(rect.height * dpr);
-
-  const ctx = canvas.getContext("2d", { alpha: true });
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  return { canvas, ctx, w: rect.width, h: rect.height };
-}
-
-function loop(canvas, draw) {
-  function frame() {
-    if (activeCanvases.get(canvas)) draw();
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-}
-
-/* 01 / pseudo-3D gradient descent surface */
-(function () {
-  const s = setupCanvas("gradient3d"); if (!s) return;
-  const { ctx, w, h } = s;
-  let t = 0;
-
-  function z(x, y) {
-    return Math.sin(x * 0.055 + t * 0.018) * 14 +
-      Math.cos(y * 0.07) * 10 +
-      0.0028 * ((x - w * 0.55) ** 2 + (y - h * 0.45) ** 2);
-  }
-
-  function project(x, y, zz) {
-    return {
-      x: x + (y - h / 2) * 0.45,
-      y: h * 0.64 + (y - h / 2) * 0.22 - zz
-    };
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    ctx.lineWidth = 0.8;
-    ctx.strokeStyle = "rgba(0,0,0,0.35)";
-
-    for (let y = 8; y < h; y += 14) {
-      ctx.beginPath();
-      for (let x = -70; x < w; x += 8) {
-        const p = project(x, y, z(x, y));
-        x === -70 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
-      }
-      ctx.stroke();
-    }
-
-    for (let x = -40; x < w; x += 22) {
-      ctx.beginPath();
-      for (let y = 6; y < h; y += 8) {
-        const p = project(x, y, z(x, y));
-        y === 6 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
-      }
-      ctx.stroke();
-    }
-
-    const u = t * 0.012;
-    const px = w * 0.78 - u * 42;
-    const py = h * 0.18 + u * 19;
-    const p = project(px, py, z(px, py));
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = "black";
-    ctx.fill();
-
-    t++;
-  }
-
-  loop(s.canvas, draw);
-})();
-
-/* 02 / contour descent */
-(function () {
-  const s = setupCanvas("contour"); if (!s) return;
-  const { ctx, w, h } = s;
-  let t = 0;
-
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    const cx = w * 0.55;
-    const cy = h * 0.52;
-
-    ctx.lineWidth = 1;
-    for (let r = 18; r < 145; r += 18) {
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, r * 1.55, r * 0.62, -0.35, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(0,0,0,${0.12 + r / 900})`;
-      ctx.stroke();
-    }
-
-    ctx.beginPath();
-    for (let i = 0; i < 120; i++) {
-      const k = i / 119;
-      const angle = 5.2 - k * 4.6;
-      const radius = 128 * Math.exp(-2.25 * k);
-      const x = cx + Math.cos(angle) * radius * 1.55;
-      const y = cy + Math.sin(angle) * radius * 0.62;
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = "black";
-    ctx.lineWidth = 1.35;
-    ctx.stroke();
-
-    const k = (Math.sin(t * 0.018) + 1) / 2;
-    const angle = 5.2 - k * 4.6;
-    const radius = 128 * Math.exp(-2.25 * k);
-    const x = cx + Math.cos(angle) * radius * 1.55;
-    const y = cy + Math.sin(angle) * radius * 0.62;
-
-    ctx.beginPath();
-    ctx.arc(x, y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = "black";
-    ctx.fill();
-
-    t++;
-  }
-
-  loop(s.canvas, draw);
-})();
-
-/* 03 / agent trace graph */
-(function () {
-  const s = setupCanvas("tracegraph"); if (!s) return;
-  const { ctx, w, h } = s;
-  let t = 0;
-
-  const nodes = [
-    ["observe", 0.12, 0.54],
-    ["plan",    0.30, 0.32],
-    ["act",     0.50, 0.54],
-    ["verify",  0.70, 0.32],
-    ["commit",  0.88, 0.54],
-  ];
-
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-
-    ctx.lineWidth = 1;
-    for (let i = 0; i < nodes.length - 1; i++) {
-      const a = nodes[i], b = nodes[i + 1];
-      ctx.beginPath();
-      ctx.moveTo(a[1] * w, a[2] * h);
-      ctx.lineTo(b[1] * w, b[2] * h);
-      ctx.strokeStyle = "rgba(0,0,0,0.25)";
-      ctx.stroke();
-    }
-
-    const active = Math.floor((t / 38) % nodes.length);
-
-    nodes.forEach((n, i) => {
-      const x = n[1] * w, y = n[2] * h;
-      ctx.beginPath();
-      ctx.arc(x, y, i === active ? 8 : 5, 0, Math.PI * 2);
-      ctx.fillStyle = i === active ? "black" : "white";
-      ctx.fill();
-      ctx.strokeStyle = "black";
-      ctx.stroke();
-
-      ctx.fillStyle = i === active ? "black" : "#777";
-      ctx.font = "12px Roboto Mono, monospace";
-      ctx.fillText(n[0], x - 28, y + 26);
-    });
-
-    t++;
-  }
-
-  loop(s.canvas, draw);
-})();
-
-/* 04 / fork rollback promote */
-(function () {
-  const s = setupCanvas("forktree"); if (!s) return;
-  const { ctx, w, h } = s;
-  let t = 0;
-
-  function drawBranch(x1, y1, x2, y2, promoted) {
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.strokeStyle = promoted ? "black" : "rgba(0,0,0,0.22)";
-    ctx.lineWidth = promoted ? 1.8 : 1;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(x2, y2, promoted ? 5 : 3.5, 0, Math.PI * 2);
-    ctx.fillStyle = promoted ? "black" : "white";
-    ctx.fill();
-    ctx.strokeStyle = "black";
-    ctx.stroke();
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-
-    const root = [w * 0.12, h * 0.55];
-    const branches = [
-      [w * 0.32, h * 0.28],
-      [w * 0.32, h * 0.55],
-      [w * 0.32, h * 0.82],
-    ];
-    const finals = [
-      [w * 0.58, h * 0.18],
-      [w * 0.58, h * 0.38],
-      [w * 0.58, h * 0.55],
-      [w * 0.58, h * 0.72],
-      [w * 0.58, h * 0.88],
-    ];
-
-    ctx.beginPath();
-    ctx.arc(root[0], root[1], 5, 0, Math.PI * 2);
-    ctx.fillStyle = "black";
-    ctx.fill();
-
-    branches.forEach((b, i) => drawBranch(root[0], root[1], b[0], b[1], i === 1));
-
-    drawBranch(branches[0][0], branches[0][1], finals[0][0], finals[0][1], false);
-    drawBranch(branches[0][0], branches[0][1], finals[1][0], finals[1][1], false);
-    drawBranch(branches[1][0], branches[1][1], finals[2][0], finals[2][1], true);
-    drawBranch(branches[2][0], branches[2][1], finals[3][0], finals[3][1], false);
-    drawBranch(branches[2][0], branches[2][1], finals[4][0], finals[4][1], false);
-
-    const pulse = (Math.sin(t * 0.06) + 1) / 2;
-    ctx.beginPath();
-    ctx.arc(finals[2][0], finals[2][1], 11 + pulse * 8, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(0,0,0,${0.3 - pulse * 0.22})`;
-    ctx.stroke();
-
-    t++;
-  }
-
-  loop(s.canvas, draw);
-})();
-
-/* 05 / repo entropy field */
-(function () {
-  const s = setupCanvas("entropy"); if (!s) return;
-  const { ctx, w, h } = s;
-  let t = 0;
-
-  const pts = Array.from({ length: 54 }, (_, i) => ({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    tx: [0.25, 0.5, 0.75][i % 3] * w + (Math.random() - 0.5) * 38,
-    ty: [0.35, 0.58, 0.42][i % 3] * h + (Math.random() - 0.5) * 34,
-  }));
-
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    const phase = (Math.sin(t * 0.018) + 1) / 2;
-
-    pts.forEach(p => {
-      const x = p.x * (1 - phase) + p.tx * phase;
-      const y = p.y * (1 - phase) + p.ty * phase;
-      ctx.beginPath();
-      ctx.arc(x, y, 2.4, 0, Math.PI * 2);
-      ctx.fillStyle = "black";
-      ctx.fill();
-    });
-
-    [[0.25,0.35], [0.5,0.58], [0.75,0.42]].forEach(c => {
-      ctx.beginPath();
-      ctx.arc(c[0] * w, c[1] * h, 34 + phase * 8, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(0,0,0,${0.08 + phase * 0.2})`;
-      ctx.stroke();
-    });
-
-    t++;
-  }
-
-  loop(s.canvas, draw);
-})();
-</script>
 <!-- bed-foom-ios-check -->
 </body>
 </html>
