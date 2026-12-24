@@ -1,0 +1,52 @@
+:root {
+  color: #202124;
+  font: 18px/1.58 Georgia, "Times New Roman", serif;
+  --ink: #174b95;
+  --rule: #d7dce4;
+  --muted: #505a68;
+}
+body { margin: 0 auto; padding: 0 5vw 3rem; max-width: 44rem; overflow-wrap: anywhere; }
+a { color: var(--ink); text-underline-offset: .16em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #cc6000; outline-offset: .2rem; }
+:target { scroll-margin: 1.5rem; }
+nav, footer, .byline, .credit, .links, figcaption, .source, .shelf small, .kicker {
+  font: .86rem/1.55 system-ui, sans-serif;
+  color: var(--muted);
+}
+nav, footer { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; align-items: baseline; padding: 1.15rem 0; }
+nav { border-bottom: 1px solid var(--rule); }
+nav a:first-child { margin-right: auto; font-weight: 650; color: inherit; }
+footer { margin-top: 3rem; border-top: 1px solid var(--rule); }
+h1, h2, h3 { line-height: 1.13; font-weight: normal; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6.8vw, 3.2rem); letter-spacing: -.038em; margin: .3em 0 .4em; }
+h2 { font-size: 1.65rem; margin: 1.6em 0 .6em; letter-spacing: -.025em; }
+h3 { font-size: 1.25rem; margin: 1.7em 0 .65em; font-weight: bold; }
+header { margin: 2.4rem 0 1.8rem; }
+.kicker { text-transform: uppercase; letter-spacing: .13em; font-size: .74rem; font-weight: 650; color: var(--ink); }
+.byline { margin-bottom: .4rem; }
+.links { margin-top: .5rem; }
+.shelf { list-style: none; padding: 0; }
+.shelf li { border-top: 1px solid var(--rule); padding: .68rem 0; }
+.shelf a { font-size: 1.14rem; }
+.shelf small { display: block; }
+.prose { max-width: 38rem; margin-inline: auto; }
+.prose p, .prose li { margin-block: .8em; }
+ul, ol { padding-left: 1.35rem; }
+blockquote { margin: 1.4em 0; padding-left: 1.15em; border-left: 3px solid var(--ink); }
+blockquote p { font-size: 1.14rem; line-height: 1.45; }
+figure { margin: 1.75rem 0; }
+img { display: block; width: 100%; height: auto; }
+figure img { max-height: 78vh; object-fit: contain; }
+figcaption { margin-top: .5em; }
+.cover { margin: 0 auto; max-width: 34rem; }
+.source { border-top: 1px solid var(--rule); margin: 2rem 0 0; padding-top: 1rem; }
+.source p { margin-block: .55em; }
+code { font: .85em/1.4 ui-monospace, monospace; }
+hr { margin: 1.8em auto; width: 25%; border: 0; border-top: 1px solid var(--rule); }
+summary { cursor: pointer; color: var(--ink); }
+@media (max-width: 36rem) {
+  nav { column-gap: .85rem; }
+  nav a:first-child { width: 100%; }
+  header { margin-top: 1.55rem; }
+}
