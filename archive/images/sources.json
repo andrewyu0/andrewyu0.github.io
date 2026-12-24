@@ -278,5 +278,29 @@
     "width": 786,
     "height": 552,
     "sha256": "eac82bbaf2706b46ae654f11ab725dcf25e4c329b981af0d84c3e05f88f19ba3"
+  },
+  {
+    "file": "/archive/images/growth.webp",
+    "source": "https://web.archive.org/web/20210111201712/https://www.andrewyu.co/consulting",
+    "asset": "https://images.squarespace-cdn.com/content/v1/5f063ce739a13a6502708fc2/1610393304246-7Q99Y4943OUX1PSUGE54/ke17ZwdGBToddI8pDm48kHMyuwAL6RNVObLLpS2hn8JZw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZUJFbgE-7XRK3dMEBRBhUpy643dr5KxP_dCwEep-mtMDYVc24Qq1IUAZX3a908RWgpwwiAtLCJ5j6yMPsONgq3o/Screen+Shot+2021-01-11+at+2.28.00+PM.png",
+    "width": 636,
+    "height": 524,
+    "sha256": "815c82cbf848477a0fa28caa6ce049776b249e46b335345f40b96d4d836228a8"
+  },
+  {
+    "file": "/archive/images/strategy.webp",
+    "source": "https://web.archive.org/web/20210111201712/https://www.andrewyu.co/consulting",
+    "asset": "https://images.squarespace-cdn.com/content/v1/5f063ce739a13a6502708fc2/1610393326351-R67IE9YZ8AYHC0WXXYM2/ke17ZwdGBToddI8pDm48kDn8HEZA9R5b22IJh-WcnONZw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZUJFbgE-7XRK3dMEBRBhUpwYMyxUDNpAj3lT2Re9dlEA5nbbRZEPopHxklsF_SVPg-fzqRdtN73uq-QpPVHhQ4M/Screen+Shot+2021-01-11+at+2.27.54+PM.png",
+    "width": 564,
+    "height": 524,
+    "sha256": "95d62902b52a5a894f7ccc65a185729f8fd78f0de0bff02de13f4501f43486d4"
+  },
+  {
+    "file": "/archive/images/planning.webp",
+    "source": "https://web.archive.org/web/20210111201712/https://www.andrewyu.co/consulting",
+    "asset": "https://images.squarespace-cdn.com/content/v1/5f063ce739a13a6502708fc2/1610393345883-QA1GR1NGWNJ9AYB9OHTI/ke17ZwdGBToddI8pDm48kBMLE-TVe9FYkCD3jyJPb4FZw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZUJFbgE-7XRK3dMEBRBhUpwT4nrIpt9n_j9n_uj1eTRriKt7mgQa6btdgsjpX-rMc9EOpEdZnVypcUIeSbIzZDk/Screen+Shot+2021-01-11+at+2.28.07+PM.png",
+    "width": 614,
+    "height": 504,
+    "sha256": "94c5d7ed76dd4c045002376bc6dabc8794dcab4ea2b38280a25aa1a23f1eac8b"
   }
 ]
